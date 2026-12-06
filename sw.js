@@ -1,5 +1,6 @@
-const CACHE_NAME = 'kinfolk-shell-v1';
-const APP_SHELL = ['/', '/index.html', '/styles.css', '/app.js', '/manifest.webmanifest', '/favicon.svg'];
+const CACHE_NAME = 'kinfolk-shell-v2';
+const BASE_PATH = new URL('./', self.location).pathname;
+const APP_SHELL = ['', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'favicon.svg'].map(path => BASE_PATH + path);
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
   self.skipWaiting();
@@ -13,5 +14,5 @@ self.addEventListener('fetch', event => {
   event.respondWith(caches.match(event.request).then(cached => cached || fetch(event.request).then(response => {
     if (response.ok) caches.open(CACHE_NAME).then(cache => cache.put(event.request, response.clone()));
     return response;
-  }).catch(() => event.request.mode === 'navigate' ? caches.match('/index.html') : Response.error())));
+  }).catch(() => event.request.mode === 'navigate' ? caches.match(BASE_PATH + 'index.html') : Response.error())));
 });
