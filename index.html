@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f7f4" />
+    <meta name="description" content="A calmer place to keep up with your people." />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+    <title>Kinfolk — family & friends</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand-row">
+          <a class="brand" href="#" aria-label="Kinfolk home"><span class="brand-mark">k</span><span>kinfolk<span class="brand-dot">.</span></span></a>
+          <button class="icon-button mobile-close" id="closeSidebar" aria-label="Close conversations">×</button>
+        </div>
+        <div class="profile-strip">
+          <div class="avatar avatar-me">JD<span class="presence"></span></div>
+          <div class="profile-copy"><strong>Jamie Davis</strong><span>Here for my people</span></div>
+          <button class="icon-button settings-trigger" id="profileButton" aria-label="Profile settings" title="Profile">···</button>
+        </div>
+        <div class="sidebar-actions">
+          <button class="primary-button" id="newChatButton"><span class="plus">＋</span> New conversation</button>
+          <button class="icon-button create-group" id="createGroupButton" aria-label="Create a group" title="Create a group">＋</button>
+        </div>
+        <label class="search-box"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="Search conversations" autocomplete="off" /><kbd>⌘ K</kbd></label>
+        <div class="section-heading"><span>YOUR CHATS</span><button class="text-button" id="allChatsButton">All <span>⌄</span></button></div>
+        <nav class="conversation-list" id="conversationList" aria-label="Conversations"></nav>
+        <div class="sidebar-footer"><div class="footer-note"><span class="sparkle">✳</span><span><strong>Good conversations<br />make good days.</strong><small>Stay close, wherever you are.</small></span></div><button class="theme-button" id="themeButton" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button></div>
+      </aside>
+
+      <section class="chat-panel" id="chatPanel" aria-label="Conversation">
+        <header class="chat-header" id="chatHeader"></header>
+        <div class="message-area" id="messageArea"></div>
+        <div class="composer-wrap" id="composerWrap"></div>
+      </section>
+
+      <aside class="detail-panel" id="detailPanel" aria-label="Conversation details"></aside>
+    </main>
+    <div class="mobile-scrim" id="mobileScrim"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <dialog class="modal" id="composeDialog">
+      <form method="dialog" id="composeForm">
+        <div class="modal-top"><div><span class="eyebrow" id="modalEyebrow">START SOMETHING GOOD</span><h2 id="modalTitle">New conversation</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div>
+        <label class="field-label" for="chatNameInput" id="chatNameLabel">Name or group title</label>
+        <input class="text-input" id="chatNameInput" placeholder="e.g. Sunday dinner crew" maxlength="42" />
+        <div id="groupFields" class="hidden">
+          <label class="field-label" for="groupDescriptionInput">A little about this group</label>
+          <textarea class="text-input" id="groupDescriptionInput" placeholder="What brings everyone together?" rows="2" maxlength="120"></textarea>
+          <label class="field-label">Add people</label>
+          <div class="member-picker" id="memberPicker"></div>
+        </div>
+        <button class="primary-button modal-submit" id="submitCompose" value="default">Start chatting <span>→</span></button>
+      </form>
+    </dialog>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
